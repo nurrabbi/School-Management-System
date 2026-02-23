@@ -1,0 +1,12 @@
+a.navbar-brand {
+    padding-right: 901px;
+}
+
+.main-box{
+    position: relative;
+    background: url(images/b2.jpg) right no-repeat;
+    background-size: cover;
+    height: 92vh;
+    width: 100%;
+ 
+}
