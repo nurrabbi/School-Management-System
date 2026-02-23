@@ -1,0 +1,32 @@
+database UCMS
+
+
+userSettings - UserID,UserName,UserType,Password,Email,NID,AddedBy,AddedDate
+
+
+
+department - ID,DeptName 
+subject - SubCode,Dept_ID,Name
+section - SubCode,SectionID,Year,Classroom,TimeSlot_ID
+
+
+
+student - ID,Name,Father_Name,Mother_Name,DOB ,NID,Contact,GuardianContact,Address,DeptID,Class,Section,Roll,Fees,Weaver,S_Photo,GuardianPhoto
+teacher - ID,Dept_ID,Name,Address,Contact,Designation,Joining_Date,Salary,Photo
+staff - ID,Dept_ID,Name,Address,Contact,Designation,Joining_Date,WorkingDays,Salary,Allawence,LeaveOfAbsence,ManagerID,Photo
+
+teach - Teacher_ID,Dept_ID,Subject_Code,SectionID,Year
+payment - Student_ID,Month,Year,Type,Amount,Date
+
+
+
+library - ISBN,BookName,Author,Publisher,year,No_of_Copies
+borrowed_Books - ISBN,BorrowerID,BorrowedDate,ReturnDate
+libraryaccess - ID,Name,Email,NID,AddedBy,AddedDate
+
+
+
+canteen - Food_ID,Food_Name,SellPrice,quantity
+orders - Order_ID,Food_ID,Customer_ID,SellPrice,Quantity,Discount,Payment
+client - Client_ID,Client_Type,Payment_Method,Purchase_Amount,Paid_amount,Last_paid
+

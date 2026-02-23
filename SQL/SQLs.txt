@@ -1,0 +1,84 @@
+#Registration Sql
+insert into usersettings(UserName, Password, Email )
+values ('','','');
+
+#TeacherSql
+select t.ID, t.Name, d.DeptName, t.Designation,t.Contact from teacher t,department d  where t.Dept_ID = d.ID  order by t.ID asc;
+#Add sql
+insert into teacher(ID, Dept_ID, Name, Address, Contact, Designation, Joining_Date, Salary)
+values (?,?,?,?,?,?,?,?);
+#Update sql
+update teacher set Dept_ID = ?, Name = ?, Address = ?, Contact = ?, Designation = ?, Joining_Date = ?, Salary = ? where ID = ?;
+#Delete sql
+DELETE from teacher where ID = ? ;
+
+#Table order sql (at the giving it will be ordered by ID
+# Add flag variable for every column,
+# then if flag = 0, order by Asc, else order by Desc;
+# After every click order flag will be alter.
+
+#  Order by ID asc;
+select t.ID, t.Name, d.DeptName, t.Designation,t.Contact from teacher t,department d  where t.Dept_ID = d.ID order by d.Deptname,t.ID asc;
+#  Order by ID desc
+select t.ID, t.Name, d.DeptName, t.Designation,t.Contact from teacher t,department d  where t.Dept_ID = d.ID order by t.ID desc;
+#  Order by Department Asc
+select t.ID, t.Name, d.DeptName, t.Designation,t.Contact from teacher t,department d  where t.Dept_ID = d.ID order by d.DeptName asc;
+#  Order by ID desc
+select t.ID, t.Name, d.DeptName, t.Designation,t.Contact from teacher t,department d  where t.Dept_ID = d.ID order by  d.DeptName desc;
+#  Order by ID designation asc
+select t.ID, t.Name, d.DeptName, t.Designation,t.Contact from teacher t,department d  where t.Dept_ID = d.ID  order by t.Designation asc;
+#  Order by ID designation desc
+select t.ID, t.Name, d.DeptName, t.Designation,t.Contact from teacher t,department d  where t.Dept_ID = d.ID order by t.Designation desc;
+#  Order by ID Contact asc
+select t.ID, t.Name, d.DeptName, t.Designation,t.Contact from teacher t,department d  where t.Dept_ID = d.ID order by t.Contact asc;
+#  Order by ID Contact desc
+select t.ID, t.Name, d.DeptName, t.Designation,t.Contact from teacher t,department d  where t.Dept_ID = d.ID order by t.Contact desc;
+
+# View Teacher
+select * from teacher where ID = ?;
+
+# End of Teacher table Query
+
+
+#Student table Query
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.ID = d.ID order by s.ID asc ;
+#Add query
+insert into student (ID, Name, Father_Name, Mother_Name, DOB, NID, Contact, GuardianContact, Address, DeptID, Class, Section, Roll, Fees, Weaver)
+values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);
+
+#Update
+update student set Name = ?, Father_Name = ?, Mother_Name = ?, DOB = ?, NID = ?, Contact = ?, GuardianContact = ?, Address = ?, DeptID = ?, Class = ?, Section = ?, Roll = ?, Fees = ?, Weaver = ? where ID  = ?;
+#Drop
+delete from student where ID  = ?;
+
+# Order by ID asc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by s.ID asc ;
+# Order by ID desc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by s.ID desc ;
+# Order by Name asc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by s.Name asc ;
+# Order by Name desc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by s.Name desc ;
+# Order by Dept asc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by d.DeptName asc ;
+# Order by Dept desc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by d.DeptName desc ;
+# Order by Class asc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by s.Class asc ;
+# Order by Class desc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by s.Class desc ;
+# Order by Roll asc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by s.Class desc,s.Roll asc ;
+# Order by Roll desc
+select s.ID, s.Name, d.DeptName,s.Class,s.Roll from student s, department d where s.DeptID = d.ID order by s.Class desc,s.Roll desc ;
+
+#ClassRoom
+select Room, Capacity from classroom where 1 order by Room asc ;
+#Department
+select ID,DeptName,AmountOfSubjects from department where 1 order by ID asc;
+
+
+
+
+
+
